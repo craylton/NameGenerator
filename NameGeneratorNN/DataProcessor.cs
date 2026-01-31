@@ -52,19 +52,12 @@ public class DataProcessor
         var lines = File.ReadAllLines(filePath);
         var names = new List<string>();
         
-        // Skip header row
-        for (int i = 1; i < lines.Length; i++)
+        foreach (var line in lines)
         {
-            var line = lines[i];
             if (string.IsNullOrWhiteSpace(line))
                 continue;
                 
-            // Parse CSV - extract first column (forename)
-            var firstCommaIndex = line.IndexOf(',');
-            if (firstCommaIndex <= 0)
-                continue;
-                
-            var name = line.Substring(0, firstCommaIndex).Trim().ToLower();
+            var name = line.Trim().ToLower();
             
             // Skip empty names
             if (string.IsNullOrWhiteSpace(name))
